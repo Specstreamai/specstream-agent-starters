@@ -8,9 +8,8 @@ Copy-paste templates that give an agent live web search and page reading in unde
 - **Extract API**: `POST /v1/extract`, $0.80 per 1,000 pages, up to 20 URLs a call, PDF, Word and Excel included
 - **Google Custom Search drop-in**: `GET /customsearch/v1`, same reply shape, change only the base address
 - **Hosted MCP server**: `https://api.specstream.ai/mcp`, Streamable HTTP, OAuth or Bearer key
-- **x402**: pay per call in USDC on Base with no account and no key
-- **EU-sovereign index**: 6.7 billion pages held in Frankfurt, searched together with the live web
-- **$2 of credit on sign-up, no card**: 2,000 fast searches
+- **x402**: pay per call in USDC on Base with no account and no key, details at [specstream.ai/.well-known/x402](https://specstream.ai/.well-known/x402)
+- **$2 of credit on sign-up, no card**: 2,000 fast searches, from [specstream.ai/signup](https://specstream.ai/signup)
 
 ## 30 seconds
 
@@ -58,14 +57,17 @@ Google ends its Custom Search JSON API on January 1, 2027. Change one line:
 + https://api.specstream.ai/customsearch/v1?key=SPECSTREAM_KEY&q=...
 ```
 
-The reply keeps Google's shape: `items[].title`, `link`, `snippet`, `displayLink`, `searchInformation.totalResults`, `queries.nextPage`. `cx` is accepted and ignored. Each call is one fast search.
+The reply keeps Google's shape: `items[].title`, `link`, `snippet`, `displayLink`, `searchInformation.totalResults`, `queries.nextPage`. `cx` is accepted and ignored. Add `specstream_speed=fast` to name the fast tier, one search at $1 per 1,000.
 
 The same works for Tavily (`https://api.specstream.ai/tavily`), Exa (`https://api.specstream.ai/exa`), Serper (`https://api.specstream.ai/serper`), Brave (`https://api.specstream.ai`, path `/res/v1/web/search`) and Bing v7 (`https://api.specstream.ai/v7.0/search`).
 
 ## Links
 
 - Full API reference for agents: [specstream.ai/agents.md](https://specstream.ai/agents.md)
-- Benchmarks and raw results: [awesome-web-search-benchmarks](https://github.com/Specstreamai/awesome-web-search-benchmarks)
+- Benchmarks and raw results: [specstream.ai/benchmarks](https://specstream.ai/benchmarks), indexed in [awesome-web-search-benchmarks](https://github.com/Specstreamai/awesome-web-search-benchmarks)
+- Head-to-head comparisons, 15 of them: [specstream.ai/vs](https://specstream.ai/vs)
+- Google Custom Search migration, 15 stack guides: [specstream.ai/migrate/google-cse](https://specstream.ai/migrate/google-cse)
+- Live datasets on Hugging Face and Kaggle: [huggingface.co/SpecStreamAI](https://huggingface.co/SpecStreamAI) and [kaggle.com/specstream/datasets](https://www.kaggle.com/specstream/datasets)
 - Cost calculator: [specstream.ai/tools/ai-search-api-cost-calculator](https://specstream.ai/tools/ai-search-api-cost-calculator)
 
 ## License
