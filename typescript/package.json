@@ -1,0 +1,11 @@
+{
+  "name": "specstream-typescript-starters",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@ai-sdk/openai": ">=2",
+    "ai": ">=5",
+    "zod": ">=3.25"
+  }
+}

@@ -1,0 +1,7 @@
+requests>=2.31
+# Install only the framework you use:
+# openai-agents
+# langchain-core
+# crewai
+# pydantic-ai
+# llama-index-core
