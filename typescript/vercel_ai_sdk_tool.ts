@@ -1,7 +1,7 @@
 // SpecStream search and page reading as Vercel AI SDK tools (AI SDK 5 or later).
 //
 //   npm i ai zod @ai-sdk/openai
-//   export OPENAI_API_KEY=... SPECSTREAM_API_KEY=...
+//   export OPENAI_API_KEY=... SPECSTREAM_API_KEY=... AGENT_MODEL=<an OpenAI model id>
 //   npx tsx vercel_ai_sdk_tool.ts
 
 import { generateText, stepCountIs, tool } from "ai";
@@ -42,8 +42,10 @@ export const readPages = tool({
 });
 
 if (process.argv[1]?.endsWith("vercel_ai_sdk_tool.ts")) {
+  const modelId = process.env.AGENT_MODEL;
+  if (!modelId) throw new Error("Set AGENT_MODEL to an OpenAI model id");
   const { text } = await generateText({
-    model: openai(process.env.AGENT_MODEL ?? "gpt-4o-mini"),
+    model: openai(modelId),
     tools: { webSearch, readPages },
     stopWhen: stepCountIs(6),
     prompt: "What changed in the latest stable Python release? Cite the URL of every fact.",

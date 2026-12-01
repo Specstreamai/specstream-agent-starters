@@ -1,10 +1,9 @@
 """SpecStream search and page reading as PydanticAI tools.
 
     pip install pydantic-ai requests
-    export OPENAI_API_KEY=... SPECSTREAM_API_KEY=...
+    export SPECSTREAM_API_KEY=...
+    export AGENT_MODEL=...   # any model string PydanticAI accepts, for example openai:<model>
     python pydantic_ai_tool.py
-
-Set AGENT_MODEL to any model string PydanticAI accepts.
 """
 import json
 import os
@@ -34,7 +33,7 @@ def _extract(urls: list[str]) -> str:
 
 
 agent = Agent(
-    os.environ.get("AGENT_MODEL", "openai:gpt-4o-mini"),
+    os.environ["AGENT_MODEL"],
     system_prompt="Answer from the live web. Search first, read the best pages, and cite the URL of every fact.",
 )
 

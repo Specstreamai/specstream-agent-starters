@@ -18,6 +18,6 @@ export PAYER_KEY=...          # wallet with USDC on Base
 python agent.py "Who founded Stripe?"
 ```
 
-`agent.py` reads the price from the header before it signs anything and refuses a call above `MAX_USDC_PER_CALL` (default 0.05). On December 1, 2026 the header asked 0.007 USDC for a search and 0.002 USDC for each page.
+`agent.py` reads the price from the header before it signs anything and refuses a call above `MAX_USDC_PER_CALL` (default 0.05). On December 1, 2026 the header asked 0.002 USDC for a fast search (`speed=fast`), 0.007 USDC for a default search and 0.002 USDC for each page.
 
 Machine-readable terms: <https://api.specstream.ai/.well-known/x402>. Guide: <https://specstream.ai/x402>.
